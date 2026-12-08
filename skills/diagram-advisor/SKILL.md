@@ -1,6 +1,6 @@
 ---
 name: diagram-advisor
-description: Use when the user wants to clarify a technical or business problem with a diagram, needs a diagram-type recommendation, or wants to discuss how to express it before drawing in draw.io. Covers visual advice for flows, interactions, structures, states, and relationships; not for plain Q&A, artistic image generation, or small edits to an existing diagram. 当用户希望用图梳理技术或业务问题、需要推荐图类型，或希望在 draw.io 绘制前讨论表达方案时使用。适用于流程、交互、结构、状态和关系的可视化咨询；不用于普通问答、艺术图片生成或已有图的局部修订。
+description: 用图梳理技术或业务问题、选择图类型或讨论 draw.io 表达方案时使用；不用于普通问答、艺术生图或已有图的局部修改。
 ---
 
 # 绘图顾问
