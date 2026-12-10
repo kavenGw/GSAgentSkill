@@ -5,6 +5,7 @@
 一组保持独立入口的 Agent 技能：
 
 - **distill-rules**：从用户纠正、任务复盘和实际改动中沉淀项目规则，核验适用边界、重复冲突及读取入口。
+- **glossary-lookup**：查询项目的 Markdown 术语表，返回完整条目、命中原因与行号；关联词一次批量补查，`_Avoid_` 命中标为易混或禁用词，不当作同义词。
 
 - **upscale-for-4k**：按实际显示尺寸升级现有图片，检查视觉保真，并提供按需读取的 Unity 接入指引。
 
@@ -28,7 +29,7 @@ Claude Code 插件（自动安装依赖 drawio-skill，固定在已验证版本�
 /plugin install gs-agent-skill@gs-agent-skill
 ```
 
-插件安装后技能名为 `gs-agent-skill:diagram-advisor`、`gs-agent-skill:deepen-prompt`、`gs-agent-skill:commit-renames`、`gs-agent-skill:upscale-for-4k` 和 `gs-agent-skill:distill-rules`。如果之前在 `~/.claude/skills/` 或项目 `.claude/skills/` 中手动安装了任一技能，切换到插件时请移除其旧入口，避免重复加载。旧 `diagram-advisor` marketplace 用户应先卸载其中的插件并移除旧 marketplace，再安装新版。
+插件安装后技能名为 `gs-agent-skill:diagram-advisor`、`gs-agent-skill:deepen-prompt`、`gs-agent-skill:commit-renames`、`gs-agent-skill:upscale-for-4k`、`gs-agent-skill:distill-rules` 和 `gs-agent-skill:glossary-lookup`。如果之前在 `~/.claude/skills/` 或项目 `.claude/skills/` 中手动安装了任一技能，切换到插件时请移除其旧入口，避免重复加载。旧 `diagram-advisor` marketplace 用户应先卸载其中的插件并移除旧 marketplace，再安装新版。
 
 npx：
 
@@ -46,6 +47,7 @@ ln -s ~/src/GSAgentSkill/skills/deepen-prompt ~/.claude/skills/deepen-prompt
 ln -s ~/src/GSAgentSkill/skills/commit-renames ~/.claude/skills/commit-renames
 ln -s ~/src/GSAgentSkill/skills/upscale-for-4k ~/.claude/skills/upscale-for-4k
 ln -s ~/src/GSAgentSkill/skills/distill-rules ~/.claude/skills/distill-rules
+ln -s ~/src/GSAgentSkill/skills/glossary-lookup ~/.claude/skills/glossary-lookup
 ```
 
 Windows 下 Git Bash 的 `ln -s` 默认是复制而非链接，请在 `cmd` 中创建 junction：
@@ -56,6 +58,7 @@ mklink /J "%USERPROFILE%\.claude\skills\deepen-prompt" "%USERPROFILE%\src\GSAgen
 mklink /J "%USERPROFILE%\.claude\skills\commit-renames" "%USERPROFILE%\src\GSAgentSkill\skills\commit-renames"
 mklink /J "%USERPROFILE%\.claude\skills\upscale-for-4k" "%USERPROFILE%\src\GSAgentSkill\skills\upscale-for-4k"
 mklink /J "%USERPROFILE%\.claude\skills\distill-rules" "%USERPROFILE%\src\GSAgentSkill\skills\distill-rules"
+mklink /J "%USERPROFILE%\.claude\skills\glossary-lookup" "%USERPROFILE%\src\GSAgentSkill\skills\glossary-lookup"
 ```
 
 Codex 将各技能分别链接到 `~/.agents/skills/`：
@@ -67,6 +70,7 @@ ln -s ~/src/GSAgentSkill/skills/deepen-prompt ~/.agents/skills/deepen-prompt
 ln -s ~/src/GSAgentSkill/skills/commit-renames ~/.agents/skills/commit-renames
 ln -s ~/src/GSAgentSkill/skills/upscale-for-4k ~/.agents/skills/upscale-for-4k
 ln -s ~/src/GSAgentSkill/skills/distill-rules ~/.agents/skills/distill-rules
+ln -s ~/src/GSAgentSkill/skills/glossary-lookup ~/.agents/skills/glossary-lookup
 ```
 
 Windows 使用上面的 junction 命令，将 `.claude` 换成 `.agents`。最终 `SKILL.md` 须位于 `<技能根目录>/<技能名>/SKILL.md`。
@@ -84,6 +88,8 @@ Windows 使用上面的 junction 命令，将 `.claude` 换成 `.agents`。最�
 深化任务时，Claude Code 插件安装使用 `/gs-agent-skill:deepen-prompt`，手动安装使用 `/deepen-prompt`，Codex 使用 `$deepen-prompt`。可以附带题目，也可以沿用当前对话。该技能遵循目标工作区规则，临时材料使用工作区约定的 scratchpad；没有约定时使用独立的系统临时目录。全新 agent 交接需要环境支持子 agent，否则生成任务书交给新会话执行。此技能不依赖绘图工具。
 
 拆分纯文件改名提交时，使用 `/gs-agent-skill:commit-renames`（Claude Code 插件）、`/commit-renames`（手动安装）或 `$commit-renames`（Codex）。需要 Python 3 和 Git。先核对旧→新路径及暂存状态，再用隔离索引提交；内容修改保留待后续审阅，不自动推送。
+
+查术语时，在项目入口（CLAUDE.md / AGENTS.md）写明术语表路径并调用 `glossary-lookup`（Claude 插件名 `gs-agent-skill:glossary-lookup`）。需要 Python 3。脚本每次重新读取术语表，不写索引。条目标题须独占一行，如 `**术语**：` 或 `**甲**、**乙**：`。小术语表直接读全文通常比加载技能更省，接入前先实测。
 
 ## 关于 drawio-skill 的调用方式
 

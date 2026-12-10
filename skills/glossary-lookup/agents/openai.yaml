@@ -1,0 +1,3 @@
+interface:
+  display_name: "术语查询"
+  short_description: "按项目术语表批量查询完整条目，区分规范词、正文与 _Avoid_ 命中"

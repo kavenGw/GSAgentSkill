@@ -1,6 +1,6 @@
 {
   "name": "gs-agent-skill",
-  "description": "Independent skills for diagram selection, prompt deepening, isolated file-rename commits, 4K image upscaling, and project rule distillation, with drawio-skill for editable diagrams.",
+  "description": "Independent skills for diagram selection, prompt deepening, isolated file-rename commits, 4K image upscaling, project rule distillation, and glossary lookup, with drawio-skill for editable diagrams.",
   "author": {
     "name": "kavenGw",
     "url": "https://github.com/kavenGw"
@@ -16,7 +16,8 @@
     "prompt",
     "planning",
     "git",
-    "rename"
+    "rename",
+    "glossary"
   ],
   "dependencies": [
     "drawio-skill"
